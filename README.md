@@ -4,15 +4,15 @@ https://faculdade.grancursosonline.com.br/
 ## Projeto Disciplina Projeto Integrador
 **Curso:** Sistemas para Internet  
 **Tema:** Sistema de Controle de Estoque  
-**Fase 2 – Etapa 2:** Construção dos artefatos no Backend
+**Fase 2:** Construção dos artefatos no Backend e Frontend (v3.0.0)
 
 API REST implementada em Node.js 24 com o módulo HTTP nativo e banco SQLite (node:sqlite). Sem dependências externas.
 
 ### Execução local
 - Instale Node.js 24.
 - Abra esta pasta no VS Code.
-- Execute `npm start`. Acesse http://localhost:3000/ para verificar a API.
-- Para executar a verificação automatizada: `npm test`.
+- Execute `npm start`. Acesse http://localhost:3000/ para abrir o sistema. O resumo da API está em /api.
+- Se a pasta test da etapa anterior estiver disponível, execute `npm test` para verificar a API.
 
 ### Rotas REST
 | Método | Caminho | Operação |
@@ -66,3 +66,13 @@ Confira que todas retornam código HTTP 200 e JSON. A API inclui registros ilust
 Inclua as três URLs completas e os métodos HTTP no PDF de entrega, depois da verificação real.
 
 **Limites:** demonstração acadêmica sem autenticação, conforme o enunciado. Não inclua informações pessoais, dados reais ou senhas. SQLite em disco local é adequado a testes; em hospedagens gratuitas com disco temporário, registros criados podem ser perdidos em reinícios. O serviço pode demorar a responder depois de ficar ocioso.
+
+### Frontend
+Interface responsiva em HTML, CSS e JavaScript, servida pelo mesmo servidor Node.js e integrada à API REST por fetch, sem dependências externas.
+- Produtos: cadastro, listagem, descrição, quantidade, categoria personalizada, validade e imagem opcional (até 500 KB).
+- Fornecedores: cadastro, listagem e validação de CNPJ, telefone e e-mail.
+- Vínculos: detalhes do produto, associação e desassociação de fornecedores.
+- Mensagens de sucesso, duplicidade e validação retornadas pela API.
+- O painel inicial usa a rota /; os endpoints /api/produtos, /api/fornecedores e /api/associacoes permanecem iguais.
+- Teste local: npm start, abra a página inicial no navegador e use exclusivamente dados fictícios.
+- Publicação: envie os sete arquivos da raiz ao GitHub. O Render pode republicar automaticamente; confira o status Live e abra a URL do serviço.

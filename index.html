@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estoque | Projeto Integrador Gran</title>
+<link rel="stylesheet" href="/styles.css"><script src="/frontend.js" defer></script>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand"><div class="logo">E</div><div>Estoque<small>Projeto Integrador</small></div></div>
+  <nav aria-label="Menu principal">
+    <button class="nav active" data-page="inicio">Visão geral</button>
+    <button class="nav" data-page="produtos">Produtos</button>
+    <button class="nav" data-page="fornecedores">Fornecedores</button>
+    <button class="nav" data-page="vinculos">Associações</button>
+  </nav>
+  <div class="sidefooter">FACULDADE GRAN<br>Sistemas para Internet · 2026</div>
+</aside>
+<main>
+<header class="top"><div><p class="eyebrow">CONTROLE DE ESTOQUE</p><h1 id="heading">Visão geral</h1></div><span class="status" id="status">Conectando à API…</span></header>
+<p class="notice">Ambiente acadêmico público. Utilize somente dados fictícios.</p>
+<div id="global" role="status" aria-live="polite"></div>
+<section id="inicio" class="page">
+  <div class="welcome"><div><h2>Gerencie seu estoque</h2><p>Cadastre produtos e fornecedores e acompanhe os vínculos de compra.</p></div><button data-go="produtos" class="primary">Cadastrar produto</button></div>
+  <div class="metrics"><article><p>Produtos cadastrados</p><strong id="countP">—</strong></article><article><p>Fornecedores</p><strong id="countF">—</strong></article><article><p>Associações</p><strong id="countA">—</strong></article></div>
+  <div class="panel"><div class="panelhead"><h2>Produtos em estoque</h2><button class="secondary" data-go="produtos">Ver produtos</button></div><div class="scroll"><table><thead><tr><th>Produto</th><th>Categoria</th><th>Quantidade</th></tr></thead><tbody id="recent"></tbody></table></div></div>
+</section>
+<section id="produtos" class="page" hidden>
+  <div class="panel"><h2>Cadastro de Produto</h2><form id="productForm" novalidate>
+    <p class="hint">* Campos obrigatórios</p>
+    <div class="fields">
+      <label>Nome do produto *<input name="nome" placeholder="Insira o nome do produto" required><small data-error="nome"></small></label>
+      <label>Código de barras<input name="codigo_barras" inputmode="numeric" placeholder="Insira o código de barras"><small data-error="codigo_barras"></small></label>
+      <label class="wide">Descrição *<textarea name="descricao" placeholder="Descreva brevemente o produto" required></textarea><small data-error="descricao"></small></label>
+      <label>Quantidade em estoque<input type="number" min="0" step="1" name="quantidade" placeholder="Quantidade disponível"><small data-error="quantidade"></small></label>
+      <label>Categoria *<select name="categoria" required><option value="">Selecione uma categoria</option><option>Eletrônicos</option><option>Alimentos</option><option>Vestuário</option><option>Papelaria</option><option>Limpeza</option><option>Outro</option></select><small data-error="categoria"></small></label>
+      <label class="wide" id="otherField" hidden>Outra categoria *<input name="categoria_outro" placeholder="Especifique a categoria"><small data-error="categoria_outro"></small></label>
+      <label>Data de validade<input type="date" name="validade"><small data-error="validade"></small></label>
+      <label>Imagem do produto (opcional)<input type="file" name="imagem" accept="image/png,image/jpeg,image/webp"><small data-error="imagem"></small><span class="hint">PNG, JPG ou WEBP de até 500 KB.</span></label>
+    </div>
+    <div class="formend"><button class="primary" type="submit">Cadastrar</button><button class="secondary" type="reset">Limpar</button><span class="feedback" role="status"></span></div>
+  </form></div>
+  <div class="panel"><div class="panelhead"><h2>Produtos cadastrados</h2><button class="secondary" id="reloadProducts">Atualizar</button></div><div class="scroll"><table><thead><tr><th>Produto</th><th>Código de barras</th><th>Categoria</th><th>Quantidade</th><th>Ações</th></tr></thead><tbody id="productList"></tbody></table></div></div>
+</section>
+<section id="fornecedores" class="page" hidden>
+  <div class="panel"><h2>Cadastro de Fornecedor</h2><form id="supplierForm" novalidate>
+    <p class="hint">* Campos obrigatórios</p><div class="fields">
+      <label>Nome da empresa *<input name="nome" required placeholder="Insira o nome da empresa"><small data-error="nome"></small></label>
+      <label>CNPJ *<input name="cnpj" required inputmode="numeric" maxlength="18" placeholder="00.000.000/0000-00"><small data-error="cnpj"></small></label>
+      <label class="wide">Endereço *<textarea name="endereco" required placeholder="Insira o endereço completo da empresa"></textarea><small data-error="endereco"></small></label>
+      <label>Telefone *<input name="telefone" required type="tel" maxlength="15" placeholder="(00) 0000-0000"><small data-error="telefone"></small></label>
+      <label>E-mail *<input name="email" required type="email" placeholder="exemplo@fornecedor.com"><small data-error="email"></small></label>
+      <label class="wide">Contato principal *<input name="contato" required placeholder="Nome do contato principal"><small data-error="contato"></small></label>
+    </div><div class="formend"><button class="primary" type="submit">Cadastrar</button><button class="secondary" type="reset">Limpar</button><span class="feedback" role="status"></span></div>
+  </form></div>
+  <div class="panel"><div class="panelhead"><h2>Fornecedores cadastrados</h2><button class="secondary" id="reloadSuppliers">Atualizar</button></div><div class="scroll"><table><thead><tr><th>Empresa</th><th>CNPJ</th><th>E-mail</th><th>Contato</th></tr></thead><tbody id="supplierList"></tbody></table></div></div>
+</section>
+<section id="vinculos" class="page" hidden>
+  <div class="panel"><h2>Associação de Fornecedor a Produto</h2>
+    <label>Produto<select id="selectProduct"><option value="">Selecione um produto</option></select></label>
+    <div id="details" class="details" hidden></div>
+    <form id="linkForm"><label>Seleção de fornecedor<select name="fornecedor_id" id="selectSupplier" required><option value="">Selecione um fornecedor</option></select></label><div class="formend"><button class="primary" type="submit">Associar Fornecedor</button><span class="feedback" role="status"></span></div></form>
+  </div>
+  <div class="panel"><h2>Fornecedores associados</h2><div class="scroll"><table><thead><tr><th>Nome do fornecedor</th><th>CNPJ</th><th>Ação</th></tr></thead><tbody id="associationList"></tbody></table></div></div>
+</section>
+</main></body></html>

@@ -1,4 +1,6 @@
 const http = require('node:http');
+const fs = require('node:fs');
+const path = require('node:path');
 const { DatabaseSync } = require('node:sqlite');
 
 function createApp(filename = process.env.DB_PATH || 'estoque.sqlite') {
@@ -63,7 +65,13 @@ function createApp(filename = process.env.DB_PATH || 'estoque.sqlite') {
     try{
       const method=req.method,p=new URL(req.url,'http://localhost').pathname.replace(/\/+$/,'')||'/';
       if(method==='OPTIONS')return send(res,204);
-      if(p==='/'&&method==='GET')return send(res,200,{projeto:'Controle de estoque - Faculdade Gran',rotas:['/api/produtos','/api/fornecedores','/api/associacoes'],aviso:'Demonstração acadêmica pública. Use apenas dados fictícios.'});
+      const assets={'/':['index.html','text/html; charset=utf-8'],'/sistema':['index.html','text/html; charset=utf-8'],'/index.html':['index.html','text/html; charset=utf-8'],'/styles.css':['styles.css','text/css; charset=utf-8'],'/frontend.js':['frontend.js','text/javascript; charset=utf-8']};
+      if(method==='GET'&&Object.hasOwn(assets,p)){
+        const [file,type]=assets[p];
+        const data=fs.readFileSync(path.join(__dirname,file));
+        res.writeHead(200,{'Content-Type':type,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});return res.end(data);
+      }
+      if(p==='/api'&&method==='GET')return send(res,200,{projeto:'Controle de estoque - Faculdade Gran',rotas:['/api/produtos','/api/fornecedores','/api/associacoes'],aviso:'Demonstração acadêmica pública. Use apenas dados fictícios.'});
       if(p==='/health'&&method==='GET')return send(res,200,{status:'ok'});
       let m=p.match(/^\/api\/(produtos|fornecedores)(?:\/(\d+))?$/);
       if(m){
